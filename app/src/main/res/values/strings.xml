@@ -1,3 +1,47 @@
 <resources>
-    <string name="app_name">Open Blocker</string>
+    <string name="app_name">Open Blocker</string>x
+    <string name="accessibility_description">Detecta sites bloqueados no navegador e redireciona.</string>
+
+    <!-- Abas -->
+    <string name="tab_sites">Sites</string>
+    <string name="tab_settings">Ajustes</string>
+    <string name="tab_activation">Ativação</string>
+
+    <!-- Lista de sites -->
+    <string name="blocklist_input_label">Site (ex: facebook.com)</string>
+    <string name="blocklist_add">Adicionar</string>
+    <string name="blocklist_error">Digite um domínio válido, como exemplo.com</string>
+    <string name="blocklist_empty">Nenhum site bloqueado ainda.</string>
+    <string name="blocklist_remove">Remover %1$s</string>
+
+    <!-- Ajustes -->
+    <string name="settings_redirect_title">Site de redirecionamento</string>
+    <string name="settings_redirect_description">Para onde você será levado ao tentar abrir um site bloqueado.</string>
+    <string name="settings_redirect_label">Endereço (ex: google.com)</string>
+    <string name="settings_redirect_error">Digite um endereço válido, como exemplo.com</string>
+    <string name="settings_save">Salvar</string>
+    <string name="settings_reset">Restaurar padrão</string>
+    <string name="settings_saved">Salvo!</string>
+
+    <!-- Ativação -->
+    <string name="activation_title">Serviço de acessibilidade</string>
+    <string name="activation_status_on">Ativo: os sites bloqueados estão sendo monitorados.</string>
+    <string name="activation_status_off">Desativado: nenhum site está sendo bloqueado.</string>
+    <string name="activation_disclosure">O OpenBlocker usa o serviço de acessibilidade somente para ler a barra de endereço dos navegadores compatíveis e redirecionar quando você abrir um site da sua lista. Nada é salvo nem enviado para fora do aparelho.</string>
+    <string name="activation_open_settings">Abrir configurações de acessibilidade</string>
+    <string name="activation_restricted_tip">Se a opção aparecer bloqueada (cinza), vá em Configurações → Apps → OpenBlocker → menu de três pontos → Permitir configurações restritas.</string>
+
+    <!-- Bloqueio por biometria -->
+    <string name="lock_title">OpenBlocker bloqueado</string>
+    <string name="lock_subtitle">Confirme sua identidade para abrir o app.</string>
+    <string name="lock_unlock">Desbloquear</string>
+    <string name="biometric_prompt_title">Desbloquear OpenBlocker</string>
+    <string name="biometric_prompt_subtitle">Use sua biometria ou o bloqueio de tela</string>
+    <string name="settings_lock_title">Pedir biometria ao abrir</string>
+    <string name="settings_lock_description">Exige digital, rosto ou o bloqueio de tela para abrir o app.</string>
+    <string name="settings_lock_unavailable">Configure uma biometria ou um bloqueio de tela no aparelho primeiro.</string>
+
+    <!-- Lista -->
+    <string name="blocklist_count">%1$d sites bloqueados</string>
+    <string name="blocklist_empty_hint">Adicione um site acima para começar.</string>
 </resources>
