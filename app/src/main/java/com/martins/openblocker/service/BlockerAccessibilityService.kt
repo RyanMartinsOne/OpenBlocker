@@ -1,7 +1,13 @@
 package com.martins.openblocker.service
 
 import android.accessibilityservice.AccessibilityService
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
 import android.content.Intent
+import android.content.pm.ServiceInfo
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -11,8 +17,11 @@ import android.view.accessibility.AccessibilityNodeInfo
 import com.martins.openblocker.OpenBlockerApp
 import kotlinx.coroutines.*
 import androidx.core.net.toUri
+import com.martins.openblocker.MainActivity
+import com.martins.openblocker.R
 import com.martins.openblocker.data.prefs.SettingsDataStore
 import com.martins.openblocker.data.repository.BlockListRepository
+import kotlin.jvm.java
 
 class BlockerAccessibilityService : AccessibilityService() {
 
@@ -99,10 +108,43 @@ class BlockerAccessibilityService : AccessibilityService() {
         startActivity(intent)
     }
 
+    private fun startAsForeground() {
+        try {
+            val channelId = "blocker_status_min"
+            val nm = getSystemService(NotificationManager::class.java)
+            nm.createNotificationChannel(
+                NotificationChannel(
+                    channelId,
+                    getString(R.string.notification_channel_name),
+                    NotificationManager.IMPORTANCE_MIN
+                ).apply {
+                    setShowBadge(false)
+                    lockscreenVisibility = Notification.VISIBILITY_SECRET
+                }
+            )
+            val openApp = PendingIntent.getActivity(
+                this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE
+            )
+            val notification = Notification.Builder(this, channelId)
+                .setSmallIcon(R.drawable.ic_shield)
+                .setContentTitle(getString(R.string.notification_title))
+                .setContentText(getString(R.string.notification_text))
+                .setContentIntent(openApp)
+                .setOngoing(true)
+                .build()
+            if (Build.VERSION.SDK_INT >= 34) {
+                startForeground(1, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+            } else {
+                startForeground(1, notification)
+            }        } catch (e: Exception) {
+        }
+    }
+
     override fun onServiceConnected() {
         super.onServiceConnected()
+        startAsForeground()
         val app = application as OpenBlockerApp
-        scope.launch { app.repository.domains.collect { blockedDomains = it } }
+        scope.launch { app.repository.domains.collect { blockedDomains = it; Log.d("OpenBlocker", "lista: ${it.size} sites") } }
         scope.launch { app.settings.redirectUrl.collect { redirectUrl = it } }
     }
 

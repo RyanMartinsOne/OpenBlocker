@@ -44,4 +44,10 @@
     <!-- Lista -->
     <string name="blocklist_count">%1$d sites bloqueados</string>
     <string name="blocklist_empty_hint">Adicione um site acima para começar.</string>
+
+    <!-- Notificação -->
+    <string name="notification_channel_name">Status do bloqueio</string>
+    <string name="notification_title">OpenBlocker</string>
+    <string name="notification_text">App em segundo plano.</string>
+    <string name="fgs_special_use_reason">Monitora a barra de endereço do navegador para bloquear sites da lista do usuário.</string>
 </resources>
